@@ -1,0 +1,1082 @@
+:root {
+    --gold: #FFD700;
+    --gold-dim: rgba(255, 215, 0, 0.3);
+    --gold-glow: rgba(255, 215, 0, 0.6);
+    --lapis: #0a1025;
+    /* Deep Lapis Lazuli */
+    --lapis-light: #162447;
+    --cyan-alien: #00f3ff;
+
+    --bg-dark: #050510;
+    --panel-glass: rgba(10, 16, 37, 0.6);
+    --border: rgba(255, 215, 0, 0.3);
+
+    --text-main: #e2e8f0;
+    --text-highlight: #ffffff;
+    --text-muted: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================================
+   LIVE ANUNNAKI BACKGROUND
+   ========================================= */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    z-index: -2;
+    overflow: hidden;
+}
+
+/* Twinkling Stars */
+.background-animation::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #eee, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 40px 70px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 90px 40px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 130px 80px, #fff, rgba(0, 0, 0, 0));
+    background-size: 200px 200px;
+    opacity: 0.3;
+    animation: stars 100s linear infinite;
+}
+
+/* Animated Golden Grid Floor */
+.app-layout::before {
+    content: "";
+    position: absolute;
+    bottom: -20%;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background:
+        linear-gradient(transparent 95%, var(--gold-dim) 100%),
+        linear-gradient(90deg, transparent 95%, var(--gold-dim) 100%);
+    background-size: 60px 60px;
+    transform: perspective(500px) rotateX(60deg);
+    animation: gridMove 20s linear infinite;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.2;
+    mask-image: linear-gradient(to top, black, transparent);
+}
+
+@keyframes drift {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(-50px, 50px) scale(1.1);
+    }
+}
+
+@keyframes gridMove {
+    0% {
+        transform: perspective(500px) rotateX(60deg) translateY(0);
+    }
+
+    100% {
+        transform: perspective(500px) rotateX(60deg) translateY(60px);
+    }
+}
+
+@keyframes stars {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 0 1000px;
+    }
+}
+
+/* =========================================
+   LAYOUT & PANELS
+   ========================================= */
+.app-layout {
+    display: flex;
+    width: 95%;
+    max-width: 1600px;
+    height: 90vh;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.panel {
+    background: transparent;
+    /* Completely transparent */
+    border: 1px solid rgba(255, 215, 0, 0.1);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: none;
+    backdrop-filter: none;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Live Breathing Border Effect */
+.panel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 20px;
+    box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.05);
+    pointer-events: none;
+    animation: panelBreath 4s infinite alternate;
+}
+
+@keyframes panelBreath {
+    0% {
+        box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.05);
+        border-color: rgba(255, 215, 0, 0.1);
+    }
+
+    100% {
+        box-shadow: inset 0 0 25px rgba(255, 215, 0, 0.15);
+        border-color: rgba(255, 215, 0, 0.3);
+    }
+}
+
+/* Golden glow on active panel hover could be cool, but keep it subtle */
+.panel:hover {
+    border-color: var(--gold-glow);
+    box-shadow: 0 0 30px var(--gold-dim);
+}
+
+.left-panel {
+    width: 35%;
+    min-width: 350px;
+}
+
+.right-panel {
+    flex: 1;
+}
+
+/* =========================================
+   HEADERS & TEXT
+   ========================================= */
+.panel-header {
+    padding: 20px 16px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+}
+
+.header-icon {
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 12px;
+    background-color: transparent;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.1);
+    animation: iconPulse 3s infinite;
+}
+
+@keyframes iconPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.1);
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+        transform: scale(1.05);
+    }
+}
+
+.panel-header h2 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-shadow: 0 0 20px var(--gold-dim);
+    white-space: nowrap;
+    /* Force 1 line */
+}
+
+.live-title {
+    animation: titleGlow 3s infinite alternate;
+    position: relative;
+    display: inline-block;
+}
+
+.live-title::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--cyan-alien);
+    box-shadow: 0 0 10px var(--cyan-alien);
+    animation: scanLine 4s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0% {
+        text-shadow: 0 0 10px var(--gold-glow);
+        color: var(--gold);
+    }
+
+    100% {
+        text-shadow: 0 0 30px var(--gold), 0 0 60px var(--primary);
+        color: #fff;
+    }
+}
+
+@keyframes scanLine {
+    0% {
+        width: 0%;
+        left: 0;
+        opacity: 0;
+    }
+
+    50% {
+        width: 100%;
+        left: 0;
+        opacity: 1;
+    }
+
+    100% {
+        width: 0%;
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+.panel-header p {
+    font-size: 0.8rem;
+    color: var(--cyan-alien);
+    opacity: 0.8;
+    margin-top: 4px;
+}
+
+/* LIVE ANUNNAKI LOGO ANIMATION */
+.anunnaki-logo-container {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin-left: auto;
+    /* Push to the right */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.live-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px dashed rgba(255, 215, 0, 0.4);
+    border-radius: 50%;
+    animation: spinSlow 10s linear infinite;
+}
+
+.live-ring-inner {
+    position: absolute;
+    width: 70%;
+    height: 70%;
+    border: 2px solid rgba(0, 243, 255, 0.3);
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    animation: spinFast 3s linear infinite reverse;
+}
+
+.live-core {
+    position: absolute;
+    width: 30%;
+    height: 30%;
+    background: radial-gradient(circle, #FFD700, transparent);
+    border-radius: 50%;
+    box-shadow: 0 0 15px #FFD700;
+    animation: pulseCore 2s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes spinFast {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulseCore {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+        box-shadow: 0 0 25px #FFD700;
+    }
+
+    100% {
+        transform: scale(0.8);
+        opacity: 0.6;
+    }
+}
+
+/* STATS BOXES */
+/* STATS BOXES - ANUNNAKI LIVE STYLE */
+.header-stats {
+    display: flex;
+    gap: 10px;
+    margin-left: 15px;
+    flex: 1;
+}
+
+.stat-box {
+    background: rgba(10, 16, 37, 0.4);
+    /* Deep Dark Glass */
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 215, 0, 0.1);
+    padding: 12px 24px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    /* FIXED WIDTH TO PREVENT JITTER - COMPACT */
+    width: 240px;
+    flex-shrink: 0;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.stat-box:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 215, 0, 0.4);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(255, 215, 0, 0.05);
+}
+
+/* Gold Bar Accent with Glow */
+.stat-box::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 60%;
+    background: linear-gradient(to bottom, #FFD700, #FFA500);
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+    transition: all 0.3s ease;
+}
+
+.stat-box:hover::before {
+    height: 80%;
+    width: 6px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.9);
+}
+
+/* Animated Top Border Scan */
+.stat-box::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #FFD700, transparent);
+    animation: statScan 3s infinite linear;
+    opacity: 0.5;
+}
+
+@keyframes statScan {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    color: #FFD700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    /* Slightly smaller to fit large numbers */
+    font-weight: 700;
+    color: #ffffff;
+    font-family: 'Chakra Petch', sans-serif;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5), 0 0 30px rgba(255, 215, 0, 0.3);
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s;
+    line-height: 1;
+}
+
+.stat-box:hover .stat-value {
+    text-shadow: 0 0 25px rgba(255, 255, 255, 0.8), 0 0 10px rgba(255, 215, 0, 0.5);
+    transform: scale(1.05);
+    transform-origin: left;
+}
+
+/* Optional: Add a subtle particle background inside the box? */
+.stat-box .particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle, rgba(255, 215, 0, 0.1) 1px, transparent 1px);
+    background-size: 10px 10px;
+    opacity: 0;
+    transition: opacity 0.5s;
+    z-index: 0;
+}
+
+.stat-box:hover .particles {
+    opacity: 0.3;
+}
+
+.panel-controls {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* =========================================
+   INPUT & OUTPUT CONTENT
+   ========================================= */
+.input-wrapper {
+    flex: 1;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+textarea {
+    flex: 1;
+    width: 100%;
+    /* COMPLETELY TRANSPARENT AS REQUESTED */
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 1.5rem;
+    color: var(--text-highlight);
+    font-size: 1rem;
+    resize: none;
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.6;
+    transition: all 0.3s ease;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 20px var(--gold-dim);
+}
+
+.output-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+    position: relative;
+    /* COMPLETELY TRANSPARENT AS REQUESTED */
+    background: transparent;
+}
+
+/* =========================================
+   TABLE STYLES
+   ========================================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: transparent;
+    backdrop-filter: none;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    text-align: left;
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 1rem;
+}
+
+th:last-child {
+    text-align: right;
+}
+
+tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    transition: all 0.2s ease-out;
+    position: relative;
+}
+
+tr:hover {
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.15) 0%, transparent 100%);
+    /* Removed transform to stop jitter/shaking */
+    box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.05);
+}
+
+td {
+    padding: 0.8rem 1rem;
+    vertical-align: middle;
+    font-size: 0.85rem;
+}
+
+/* Name Column - The "Red" Accent replaced with Gold/Cyan for Anunnaki theme?
+   Or keep Red if user insists on "Red Arrow" logic?
+   User didn't complain about the red, just the background.
+   But "Anunnaki" implies Gold/Cyan. Let's make it a mystical Cyan/Gold beam. */
+td:first-child {
+    border-right: 2px solid var(--cyan-alien);
+    width: 65%;
+    color: #fff;
+    font-weight: 500;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+}
+
+tr:hover td:first-child {
+    border-right-color: var(--gold);
+    box-shadow: inset -10px 0 20px -10px var(--gold-dim);
+    text-shadow: 0 0 15px var(--gold-glow);
+}
+
+/* Nominal Column */
+td:last-child {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--cyan-alien);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   COMPONENTS
+   ========================================= */
+/* ULTRA PREMIUM ANUNNAKI BADGE */
+.source-badge {
+    font-size: 0.8rem;
+    /* Slightly larger presence */
+    font-weight: 900;
+    padding: 10px 24px;
+    /* Luxurious padding */
+    border-radius: 4px;
+    /* Tech sharp/soft combo */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.7);
+    /* Deep Void Background */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    /* Lifted effect */
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 10;
+}
+
+/* Internal Energy Stream Animation */
+.source-badge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(115deg,
+            transparent 20%,
+            var(--badge-glow-color, rgba(255, 255, 255, 0.4)) 45%,
+            var(--badge-glow-color, rgba(255, 255, 255, 0.4)) 55%,
+            transparent 80%);
+    transform: skewX(-20deg);
+    animation: energyStream 4s infinite linear;
+    pointer-events: none;
+    opacity: 0.3;
+    mix-blend-mode: overlay;
+}
+
+@keyframes energyStream {
+    0% {
+        transform: translateX(-100%) skewX(-20deg);
+    }
+
+    100% {
+        transform: translateX(50%) skewX(-20deg);
+    }
+}
+
+/* KlikBCA Variant (THE ALIEN TECH - CYAN/BLUE) */
+.source-badge[data-source="klikbca"] {
+    --badge-glow-color: #00f3ff;
+    color: #00f3ff;
+    border-color: rgba(0, 243, 255, 0.5);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2), inset 0 0 10px rgba(0, 243, 255, 0.1);
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.8), 0 0 20px rgba(0, 243, 255, 0.4);
+}
+
+.source-badge[data-source="klikbca"]::after {
+    /* Tech border scan at bottom */
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #00f3ff;
+    box-shadow: 0 0 15px #00f3ff;
+    animation: borderScan 2s infinite ease-in-out;
+}
+
+/* MyBCA Variant (THE SUN GOD - GOLD/AMBER) */
+.source-badge[data-source="mybca"] {
+    --badge-glow-color: #FFD700;
+    color: #FFD700;
+    border-color: rgba(255, 215, 0, 0.5);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2), inset 0 0 10px rgba(255, 215, 0, 0.1);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+.source-badge[data-source="mybca"]::after {
+    /* Tech border scan at bottom */
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #FFD700;
+    box-shadow: 0 0 15px #FFD700;
+    animation: borderScan 2s infinite ease-in-out reverse;
+}
+
+@keyframes borderScan {
+    0% {
+        width: 0%;
+        left: 50%;
+        opacity: 0;
+    }
+
+    50% {
+        width: 100%;
+        left: 0%;
+        opacity: 1;
+    }
+
+    100% {
+        width: 0%;
+        left: 50%;
+        opacity: 0;
+    }
+}
+
+/* Intense Interaction Effects */
+.source-badge:hover {
+    transform: scale(1.05) translateY(-2px);
+    letter-spacing: 4px;
+    /* Dramatic expansion */
+    background: rgba(0, 0, 0, 0.9);
+    cursor: default;
+}
+
+.source-badge[data-source="klikbca"]:hover {
+    box-shadow: 0 0 50px rgba(0, 243, 255, 0.6), inset 0 0 30px rgba(0, 243, 255, 0.3);
+    text-shadow: 0 0 20px #00f3ff, 0 0 40px #00f3ff;
+    border-color: #00f3ff;
+}
+
+.source-badge[data-source="mybca"]:hover {
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.6), inset 0 0 30px rgba(255, 215, 0, 0.3);
+    text-shadow: 0 0 20px #FFD700, 0 0 40px #FFD700;
+    border-color: #FFD700;
+}
+
+.btn-glow {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+}
+
+/* "Energy Fill" Effect on Button Hover */
+.btn-glow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.4), transparent);
+    transition: 0.4s;
+}
+
+.btn-glow:hover::after {
+    left: 100%;
+}
+
+.btn-glow:hover {
+    background: rgba(255, 215, 0, 0.1);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    text-shadow: 0 0 5px var(--gold);
+}
+
+.empty-state {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: var(--text-muted);
+    font-style: italic;
+    opacity: 0.5;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+}
+
+/* LATOTO BRANDING */
+.latoto-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: linear-gradient(90deg, rgba(255, 215, 0, 0.1) 0%, transparent 100%);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    width: fit-content;
+    animation: slideIn 1s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    opacity: 0;
+    transform: translateX(-20px);
+}
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.la-logo-wrapper {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Added circular background for cleaner look */
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.5) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+/* Removed the diagonal line artifact (::after) which looked messy */
+
+.la-logo {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    /* Slightly reduced from 900 for cleaner edges */
+    font-size: 1.35rem;
+
+    /* Clean Premium Gold Gradient */
+    background: linear-gradient(135deg, #FFF7CC 20%, #FFD700 50%, #DAA520 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* Soft Glow instead of hard shadow */
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.4));
+
+    z-index: 2;
+    letter-spacing: 0px;
+    /* Separated letters for cleaner look */
+    line-height: 1;
+    margin-right: 0;
+    /* Reset margin */
+    padding-left: 2px;
+    /* Visual balance */
+}
+
+/* Add a 'Shine' animation over the gold text */
+.la-logo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.8) 50%, transparent 70%);
+    background-size: 200% 100%;
+    background-position: -100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: goldShine 3s infinite linear;
+    pointer-events: none;
+}
+
+@keyframes goldShine {
+    0% {
+        background-position: -100%;
+    }
+
+    20% {
+        background-position: 200%;
+    }
+
+    100% {
+        background-position: 200%;
+    }
+}
+
+.la-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    /* Double ring for more complexity */
+    border: 2px solid var(--cyan-alien);
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    border-radius: 50%;
+    animation: spinLa 3s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+    /* More alien spin */
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3), inset 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
+@keyframes spinLa {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.brand-text {
+    font-size: 0.75rem;
+    color: #fff;
+    letter-spacing: 1px;
+    font-weight: 300;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.brand-text .kapten {
+    font-weight: 800;
+    font-size: 0.9rem;
+    background: linear-gradient(90deg, #FFD700, #fff, #FFD700);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineText 3s linear infinite;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+@keyframes shineText {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* =========================================
+   ACTION BUTTONS (DELETE)
+   ========================================= */
+.action-wrapper {
+    padding: 0 24px 24px;
+    margin-top: -10px;
+}
+
+.btn-anunnaki-delete {
+    width: 100%;
+    position: relative;
+    padding: 14px 24px;
+    background: rgba(20, 10, 10, 0.6);
+    border: 1px solid rgba(255, 50, 50, 0.3);
+    color: #ff4d4d;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+.icon-trash {
+    font-size: 1.2rem;
+    filter: drop-shadow(0 0 5px #ff4d4d);
+    animation: flicker 4s infinite;
+}
+
+.btn-anunnaki-delete:hover {
+    background: rgba(60, 10, 10, 0.8);
+    border-color: #ff3333;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.5), inset 0 0 20px rgba(255, 0, 0, 0.2);
+    transform: translateY(-2px);
+    color: #fff;
+    text-shadow: 0 0 10px #ff3333;
+}
+
+.btn-anunnaki-delete:active {
+    transform: scale(0.98);
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.btn-anunnaki-delete::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 50, 50, 0.6), transparent);
+    transition: 0.5s;
+    z-index: 1;
+}
+
+.btn-anunnaki-delete:hover::before {
+    left: 100%;
+    transition: 0.5s;
+}
+
+@keyframes flicker {
+
+    0%,
+    19%,
+    21%,
+    23%,
+    25%,
+    54%,
+    56%,
+    100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+
+    20%,
+    24%,
+    55% {
+        opacity: 0.4;
+        transform: scale(0.95);
+    }
+}

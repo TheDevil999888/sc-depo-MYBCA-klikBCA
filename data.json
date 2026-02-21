@@ -1,0 +1,43 @@
+{
+    "keywords_to_remove": [
+        "TRANSFER",
+        "DARI",
+        "KE",
+        "SEBESAR",
+        "TANGGAL",
+        "JAM",
+        "SALDO",
+        "MUTASI",
+        "KETERANGAN",
+        "CAB",
+        "PENDOR",
+        "E-BANKING",
+        "DB",
+        "CR",
+        "TRSF",
+        "BERITA",
+        "NO",
+        "REF",
+        "TRANSAKSI",
+        "VALAS",
+        "KURS",
+        "M-BCA",
+        "SWITCHING",
+        "BI-FAST",
+        "DR",
+        "GOPAY",
+        "BANK",
+        "TRANSFE",
+        "ESPAY",
+        "DEBIT",
+        "INDONE",
+        "INDONESIA"
+    ],
+    "currency_regex": "(?:Rp\\.?)?\\s?(\\d{1,3}(?:\\.\\d{3})*(?:,\\d{2})?)",
+    "name_prefix_keywords": [
+        "DARI",
+        "KE",
+        "NAMA",
+        "PENDOR"
+    ]
+}
